@@ -1,0 +1,8 @@
+"""Far away, every room is one pixel. Same camera as i_rooms, one flat wall."""
+import runpy,os
+g=runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)),"i_rooms.py"),run_name="rooms_lib"); globals().update({k:v for k,v in g.items() if not k.startswith("__")})
+def scene2():
+    sc=start(1920,1080,PCT,SPP,look="None",world="000000",wk=0.); sc.view_settings.view_transform="Standard"; img,lp=pixels(); m=Mat("wall","000000",1.); m.set(Specular_IOR_Level=0.); q=m.co("Object"); a=m.n("TexImage",{"interpolation":"Linear","image":img},Vector=m.scale(q,(1/W,1/H,1))).outputs[0]; b=m.n("TexImage",{"interpolation":"Closest","image":img},Vector=m.scale(q,(1/W,1/H,1))).outputs[0]; ti=bpy.data.images.load(os.path.join(HERE,"thumb.png")); p=np.empty(512*512*4,np.float32); ti.pixels.foreach_get(p); p=p.reshape(-1,4)[:,:3]; mean=np.where(p<=.04045,p/12.92,((p+.055)/1.055)**2.4).mean(0); say("thumb mean",mean.round(3))
+    s=m.n("SeparateXYZ",Vector=q).outputs; uv=m.n("CombineXYZ",X=m.math("FRACT",s[0]),Y=m.math("FRACT",s[1])).outputs[0]; th=m.n("TexImage",{"interpolation":"Linear","image":ti},Vector=uv).outputs[0]; nr=m.mix(1.,th,tuple(1/mean)+(1,),"MULTIPLY"); nr.node.clamp_result=False; roomy=m.mix(1.,m.mix(1.,b,(.010,.010,.012,1),"ADD"),nr,"MULTIPLY"); k=val(m,lambda t:ss(260,1700,dist(t))); m.set(Emission_Color=m.mix(k,roomy,a),Emission_Strength=1.); o=obj("wall",[(0,0,0),(W,0,0),(W,H,0),(0,H,0)],[(0,1,2,3)],[m.m]); o.matrix_world=T_((-EX[0]*PITCH+PITCH*0,0.,-EX[1]*PITCH+CZ))@rot(90,"X")@Matrix.Scale(PITCH,4)
+    shootcam(cam,LENS,clip=(.1,30000)); reel(int(TEND*24))
+main(scene2)

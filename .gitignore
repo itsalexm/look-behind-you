@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.DS_Store
+.env
+/frames/
+/test/
+blender/out/
+blender/tex_*.png
+blender/thumb.png
+audio/*.mp3
+audio/*.wav
+audio/sfx/
+cloud/box.env
+*.mp4
+*-marks.json

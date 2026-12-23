@@ -1,0 +1,8 @@
+{
+  "name": "look-behind-you",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "screens": "node app/shot.mjs tex" },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}
